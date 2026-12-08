@@ -2,6 +2,18 @@
   "name": "@itwin/viewer-react",
   "entries": [
     {
+      "version": "5.2.1",
+      "tag": "@itwin/viewer-react_v5.2.1",
+      "date": "Tue, 08 Dec 2026 20:06:50 GMT",
+      "comments": {
+        "patch": [
+          {
+            "comment": "Version-only release to configure npm trusted publishing"
+          }
+        ]
+      }
+    },
+    {
       "version": "5.2.0",
       "tag": "@itwin/viewer-react_v5.2.0",
       "date": "Wed, 25 Nov 2026 00:33:03 GMT",

@@ -1,6 +1,13 @@
 # Change Log - @itwin/viewer-react
 
-This log was last generated on Wed, 25 Nov 2026 00:33:03 GMT and should not be manually modified.
+This log was last generated on Tue, 08 Dec 2026 20:06:50 GMT and should not be manually modified.
+
+## 5.2.1
+Tue, 08 Dec 2026 20:06:50 GMT
+
+### Patches
+
+- Version-only release to configure npm trusted publishing
 
 ## 5.2.0
 Wed, 25 Nov 2026 00:33:03 GMT
