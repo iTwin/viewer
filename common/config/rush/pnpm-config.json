@@ -8,6 +8,13 @@
     "ws@>=7.0.0 <7.5.14": "^7.5.14",
     "ws@>=8.0.0 <8.23.0": "^8.23.0"
   },
+  "unsupportedPackageJsonSettings": {
+    "pnpm": {
+      "auditConfig": {
+        "ignoreGhsas": ["GHSA-x8j4-g9rr-8j87"]
+      }
+    }
+  },
   "minimumReleaseAgeMinutes": 1440,
   "minimumReleaseAgeExclude": [
     "@bentley/*",
