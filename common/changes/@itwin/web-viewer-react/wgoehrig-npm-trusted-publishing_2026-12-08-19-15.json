@@ -1,0 +1,11 @@
+{
+  "changes": [
+    {
+      "comment": "Version-only release to configure npm trusted publishing",
+      "type": "patch",
+      "packageName": "@itwin/web-viewer-react"
+    }
+  ],
+  "packageName": "@itwin/web-viewer-react",
+  "email": "33036725+wgoehrig@users.noreply.github.com"
+}

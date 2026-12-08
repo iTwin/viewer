@@ -15,7 +15,11 @@
     "url": "http://www.bentley.com"
   },
   "license": "MIT",
-  "repository": "https://github.com/itwin/viewer/tree/main/packages/modules/viewer-react",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/iTwin/viewer.git",
+    "directory": "packages/modules/viewer-react"
+  },
   "scripts": {
     "start": "npm:build -- -w",
     "build": "npm run build:esm && npm run copy-public",
