@@ -2,7 +2,18 @@
   "$schema": "https://developer.microsoft.com/json-schemas/rush/v5/pnpm-config.schema.json",
   "useWorkspaces": true,
   "globalOverrides": {
-    "linkify-it@<=5.0.1": "^5.0.2"
+    "linkify-it@<=5.0.1": "^5.0.2",
+    "cross-spawn@>=6.0.0 <6.0.8": "^6.0.8",
+    "cross-spawn@>=7.0.0 <7.1.1": "^7.1.1",
+    "ws@>=7.0.0 <7.5.14": "^7.5.14",
+    "ws@>=8.0.0 <8.23.0": "^8.23.0"
+  },
+  "unsupportedPackageJsonSettings": {
+    "pnpm": {
+      "auditConfig": {
+        "ignoreGhsas": ["GHSA-x8j4-g9rr-8j87"]
+      }
+    }
   },
   "minimumReleaseAgeMinutes": 1440,
   "minimumReleaseAgeExclude": [

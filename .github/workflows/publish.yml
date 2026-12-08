@@ -7,20 +7,24 @@ on:
   push:
     branches: [master]
 
+permissions:
+  contents: read
+  id-token: write # required for npm trusted publishing (OIDC)
+
 jobs:
   build:
     runs-on: ubuntu-latest
 
     strategy:
       matrix:
-        node-version: [22.x]
+        node-version: [24.x]
 
     steps:
       - uses: actions/checkout@v3
         with:
           token: ${{ secrets.IMJS_ADMIN_GH_TOKEN }}
       - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v1
+        uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
       - run: |
@@ -35,6 +39,4 @@ jobs:
           git config user.name "imodeljs-admin"
           git config user.email "imodeljs-admin@users.noreply.github.com"
           node common/scripts/install-run-rush.js version --bump --target-branch master
-          node common/scripts/install-run-rush.js publish --include-all --set-access-level public --apply --publish --npm-auth-token $NPM_TOKEN --target-branch master
-        env:
-          NPM_TOKEN: ${{ secrets.NPMJS_PUBLISH_ITWIN }}
+          node common/scripts/install-run-rush.js publish --include-all --set-access-level public --apply --publish --target-branch master
