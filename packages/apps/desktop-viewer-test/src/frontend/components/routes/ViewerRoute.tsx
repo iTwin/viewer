@@ -29,6 +29,13 @@ import { IModelMergeItemsProvider } from "../../extensions";
 import {
   unifiedSelectionStorage,
 } from "../../selectionStorage";
+import { setPropertyLanguage } from "../../services/propertyLanguage";
+import { TranslatedPropertyDataProvider } from "../../services/TranslatedPropertyDataProvider";
+import { PropertyLanguageSelector } from "../PropertyLanguageSelector";
+import { PropertyTranslationTooltip, restorePropertyTooltip, showPropertyTooltip } from "../PropertyTranslationTooltip";
+
+if (import.meta.env.IMJS_TRANSLATE_PROPERTIES === "true")
+  {setPropertyLanguage("ru");}
 
 export interface ViewerRouteState {
   filePath?: string;
@@ -102,8 +109,13 @@ export const ViewerRoute = () => {
         },
         {
           id: "PropertyWidgetUIProvider",
-          getWidgets: () => [
-            createPropertyGrid({
+          getWidgets: () => {
+            const grid = createPropertyGrid({
+              createDataProvider: (imodel) => new TranslatedPropertyDataProvider(imodel),
+              actionButtonRenderers: [
+                ({ property }) => <PropertyTranslationTooltip property={property} />,
+              ],
+              actionButtonWidth: 0,
               autoExpandChildCategories: true,
               ancestorsNavigationControls: (props) => (
                 <AncestorsNavigationControls {...props} />
@@ -120,8 +132,24 @@ export const ViewerRoute = () => {
                 ),
               ],
               selectionStorage: unifiedSelectionStorage,
-            }),
-          ],
+            });
+            return [{
+              ...grid,
+              content: (
+                <div style={{ display: "flex", flexDirection: "column", height: "100%" }}>
+                  <PropertyLanguageSelector />
+                  <div
+                    style={{ flex: 1, minHeight: 0 }}
+                    onMouseOverCapture={(event) => showPropertyTooltip(event.target)}
+                    onMouseMoveCapture={(event) => showPropertyTooltip(event.target)}
+                    onMouseOutCapture={(event) => restorePropertyTooltip(event.target)}
+                    onFocusCapture={(event) => showPropertyTooltip(event.target)}
+                    onBlurCapture={(event) => restorePropertyTooltip(event.target)}
+                  >{grid.content}</div>
+                </div>
+              ),
+            }];
+          },
         },
         new MeasureToolsUiItemsProvider(),
         new IModelMergeItemsProvider(),

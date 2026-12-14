@@ -1,8 +1,14 @@
-import { defineConfig, UserConfig } from 'vite';
+/*---------------------------------------------------------------------------------------------
+* Copyright (c) Bentley Systems, Incorporated. All rights reserved.
+* See LICENSE.md in the project root for license terms and full copyright notice.
+*--------------------------------------------------------------------------------------------*/
+import path from 'node:path';
+
+import react from '@vitejs/plugin-react';
+import type { UserConfig } from 'vite';
+import { defineConfig } from 'vite';
 import { nodePolyfills } from 'vite-plugin-node-polyfills';
 import { viteStaticCopy } from "vite-plugin-static-copy";
-import react from '@vitejs/plugin-react';
-import path from 'node:path';
 
 const ENV_PREFIX = "IMJS_";
 
@@ -45,6 +51,10 @@ export default defineConfig((): UserConfig => {
         }
       ],
       dedupe: ["react", "react-dom"],
+    },
+    optimizeDeps: {
+      // Prebundle App UI first to preserve its base/derived class initialization order.
+      include: ["@itwin/appui-react"],
     },
     envPrefix: ENV_PREFIX
   };

@@ -1,7 +1,10 @@
 /*---------------------------------------------------------------------------------------------
- * Copyright (c) Bentley Systems, Incorporated. All rights reserved.
- * See LICENSE.md in the project root for license terms and full copyright notice.
- *--------------------------------------------------------------------------------------------*/
+* Copyright (c) Bentley Systems, Incorporated. All rights reserved.
+* See LICENSE.md in the project root for license terms and full copyright notice.
+*--------------------------------------------------------------------------------------------*/
+
+
+import { existsSync } from "node:fs";
 
 import { IModelHost, IpcHandler } from "@itwin/core-backend";
 import { InternetConnectivityStatus } from "@itwin/core-common";
@@ -14,7 +17,6 @@ import type {
 } from "electron";
 import { dialog, Menu } from "electron";
 import * as minimist from "minimist";
-import { existsSync } from "node:fs";
 
 import type {
   ViewerConfig,
@@ -54,6 +56,40 @@ class ViewerHandler extends IpcHandler implements ViewerIpc {
     options: OpenDialogOptions
   ): Promise<OpenDialogReturnValue> {
     return dialog.showOpenDialog(options);
+  }
+
+  public async translateProperties({ texts, sourceLanguage, targetLanguage }: { texts: string[]; sourceLanguage: string; targetLanguage: string }): Promise<string[]> {
+    const response = await fetch("http://127.0.0.1:8765/translate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ texts, source_language: sourceLanguage, target_language: targetLanguage }),
+      signal: AbortSignal.timeout(300_000),
+    });
+    if (!response.ok)
+      {throw new Error(`Translation API failed (${response.status}): ${await response.text()}`);}
+
+    const body: unknown = await response.json();
+    if (typeof body !== "object" || body === null || !("translations" in body)
+      || !Array.isArray(body.translations) || body.translations.length !== texts.length
+      || !body.translations.every((translation: unknown) => typeof translation === "string" && translation.trim().length > 0))
+      {throw new Error("Translation API returned an invalid response.");}
+    return body.translations;
+  }
+
+  public async detectPropertyLanguage(texts: string[]): Promise<string> {
+    const response = await fetch("http://127.0.0.1:8765/detect-language", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ texts }),
+      signal: AbortSignal.timeout(30_000),
+    });
+    if (!response.ok)
+      {throw new Error(`Language detection failed (${response.status}): ${await response.text()}`);}
+    const body: unknown = await response.json();
+    if (typeof body !== "object" || body === null || !("language" in body)
+      || typeof body.language !== "string" || !body.language)
+      {throw new Error("Language detection returned an invalid response.");}
+    return body.language;
   }
 
   /**
@@ -125,7 +161,7 @@ class ViewerHandler extends IpcHandler implements ViewerIpc {
           clientId,
           scopes,
           redirectUris: [redirectUri],
-          issuerUrl: issuerUrl || undefined, // eslint-disable-line @typescript-eslint/prefer-nullish-coalescing
+          issuerUrl: issuerUrl || undefined,
         });
         await authClient.signInSilent();
         IModelHost.authorizationClient = authClient;

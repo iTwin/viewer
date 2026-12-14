@@ -1,7 +1,8 @@
 /*---------------------------------------------------------------------------------------------
- * Copyright (c) Bentley Systems, Incorporated. All rights reserved.
- * See LICENSE.md in the project root for license terms and full copyright notice.
- *--------------------------------------------------------------------------------------------*/
+* Copyright (c) Bentley Systems, Incorporated. All rights reserved.
+* See LICENSE.md in the project root for license terms and full copyright notice.
+*--------------------------------------------------------------------------------------------*/
+
 
 import type { InternetConnectivityStatus } from "@itwin/core-common";
 import {
@@ -10,6 +11,7 @@ import {
   iTwinChannel,
   SnapshotIModelRpcInterface,
 } from "@itwin/core-common";
+import { ECSchemaRpcInterface } from "@itwin/ecschema-rpcinterface-common";
 import { PresentationRpcInterface } from "@itwin/presentation-common";
 import type {
   OpenDialogOptions,
@@ -17,7 +19,6 @@ import type {
   SaveDialogOptions,
   SaveDialogReturnValue,
 } from "electron";
-import { ECSchemaRpcInterface } from "@itwin/ecschema-rpcinterface-common";
 
 export const channelName = iTwinChannel("desktop-viewer");
 
@@ -32,6 +33,8 @@ export interface ViewerIpc {
   setConnectivity: (
     connectivityStatus: InternetConnectivityStatus
   ) => Promise<void>;
+  translateProperties: (request: { texts: string[]; sourceLanguage: string; targetLanguage: string }) => Promise<string[]>;
+  detectPropertyLanguage: (texts: string[]) => Promise<string>;
 }
 
 export interface ViewerConfig {

@@ -1,0 +1,6 @@
+fastapi>=0.115,<1
+uvicorn>=0.34,<1
+transformers>=4.48,<5
+torch>=2.6,<3
+sentencepiece>=0.2,<1
+langid==1.1.6
